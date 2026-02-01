@@ -9,11 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
 
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       min-height: 100vh;
@@ -36,6 +32,7 @@
       box-shadow: 0 10px 30px rgba(0,0,0,0.25);
       position: relative;
       z-index: 2;
+      transition: opacity 0.8s ease, transform 0.8s ease;
     }
 
     h1 {
@@ -52,8 +49,6 @@
 
     .date {
       margin: 30px 0;
-      font-size: 1.05rem;
-      font-weight: 400;
     }
 
     .buttons {
@@ -70,8 +65,7 @@
       font-size: 1rem;
       border-radius: 30px;
       cursor: pointer;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-      font-family: 'Montserrat', sans-serif;
+      transition: transform 0.2s, box-shadow 0.2s;
     }
 
     button:hover {
@@ -80,7 +74,7 @@
     }
 
     .yes {
-      background: #ffffff;
+      background: #fff;
       color: #ff4f7a;
       font-weight: 600;
     }
@@ -91,52 +85,51 @@
       position: relative;
     }
 
-    .final-message {
+    /* SURPRISE */
+    .surprise {
       display: none;
-      margin-top: 30px;
-      font-size: 1.1rem;
-      animation: fadeIn 1s ease forwards;
+      text-align: center;
+      animation: fadeIn 1.5s ease forwards;
+    }
+
+    .surprise h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem;
+      margin-bottom: 20px;
+    }
+
+    .surprise p {
+      font-size: 1.15rem;
     }
 
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(12px); }
-      to { opacity: 1; transform: translateY(0); }
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
     }
 
-    /* Floating hearts animation */
     .heart {
       position: absolute;
       bottom: -30px;
       font-size: 22px;
       animation: floatUp 6s linear infinite;
-      opacity: 0.85;
+      opacity: 0.9;
       pointer-events: none;
     }
 
     @keyframes floatUp {
-      from {
-        transform: translateY(0) scale(1);
-        opacity: 0.9;
-      }
-      to {
-        transform: translateY(-120vh) scale(1.4);
-        opacity: 0;
-      }
+      from { transform: translateY(0); opacity: 0.9; }
+      to { transform: translateY(-120vh); opacity: 0; }
     }
 
     @media (max-width: 600px) {
-      h1 {
-        font-size: 2rem;
-      }
-      p {
-        font-size: 1rem;
-      }
+      h1 { font-size: 2rem; }
     }
   </style>
 </head>
 <body>
 
-  <div class="container">
+  <!-- PAGE PRINCIPALE -->
+  <div class="container" id="main">
     <h1>💖 Veux-tu être ma Saint-Valentin ? 💖</h1>
 
     <p>
@@ -146,9 +139,7 @@
 
     <p>
       Cette page existe pour une seule raison :<br>
-      te proposer de passer un moment spécial avec moi 💫<br>
-      Un moment fait de sourires, de rires,<br>
-      et peut-être d’un peu de magie ✨
+      te proposer de passer un moment spécial avec moi 💫
     </p>
 
     <div class="date">
@@ -160,44 +151,49 @@
     <p><strong>Alors… tu acceptes ? 💌</strong></p>
 
     <div class="buttons">
-      <button class="yes" onclick="accept()">Oui 💖</button>
+      <button class="yes" onclick="showSurprise()">Oui 💖</button>
       <button class="no" onmouseover="moveButton()">Impossible de dire non 😍</button>
-    </div>
-
-    <div class="final-message" id="finalMessage">
-      🌹<br><br>
-      Parfait…<br>
-      Je savais que tu dirais oui 😉<br><br>
-      Prépare-toi pour un moment inoubliable.<br>
-      Moi, je m’occupe du reste 💫❤️
     </div>
   </div>
 
+  <!-- SURPRISE CACHÉE -->
+  <div class="surprise" id="surprise">
+    <h2>🌹 Surprise… 🌹</h2>
+    <p>
+      Je voulais que tu saches une chose :<br><br>
+      Ce moment avec toi compte énormément pour moi ❤️<br>
+      Et ce n’est que le début…
+    </p>
+    <p style="margin-top:25px;">À très vite 💫</p>
+  </div>
+
   <script>
-    function accept() {
-      document.getElementById("finalMessage").style.display = "block";
+    function showSurprise() {
+      document.getElementById("main").style.opacity = "0";
+      document.getElementById("main").style.transform = "scale(0.9)";
+
+      setTimeout(() => {
+        document.getElementById("main").style.display = "none";
+        document.getElementById("surprise").style.display = "block";
+      }, 800);
     }
 
     function moveButton() {
       const btn = document.querySelector(".no");
-      const x = Math.random() * 200 - 100;
-      const y = Math.random() * 200 - 100;
-      btn.style.transform = `translate(${x}px, ${y}px)`;
+      btn.style.transform =
+        `translate(${Math.random()*200-100}px, ${Math.random()*200-100}px)`;
     }
 
-    // Floating hearts generator
+    // Hearts
     setInterval(() => {
       const heart = document.createElement("div");
-      heart.classList.add("heart");
+      heart.className = "heart";
       heart.textContent = "💖";
       heart.style.left = Math.random() * 100 + "vw";
       heart.style.animationDuration = (4 + Math.random() * 3) + "s";
       document.body.appendChild(heart);
-
-      setTimeout(() => {
-        heart.remove();
-      }, 7000);
-    }, 450);
+      setTimeout(() => heart.remove(), 7000);
+    }, 350);
   </script>
 
 </body>
